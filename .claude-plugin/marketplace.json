@@ -1,12 +1,12 @@
 {
   "name": "danihrndzld",
   "owner": { "name": "Daniel Hernández", "url": "https://github.com/danihrndzld" },
-  "description": "Daniel Hernández's testing and writing skills as an installable Claude Code plugin.",
+  "description": "Daniel Hernández's testing, writing and design skills as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "danihrndzld-skills",
       "source": "./",
-      "description": "Unit, integration, e2e and CI/CD testing skills that produce HTML, PDF and email summary reports and attach the test runner's JUnit XML, plus Spanish anti-slop and exam writing.",
+      "description": "Unit, integration, e2e and CI/CD testing skills that produce HTML, PDF and email summary reports and attach the test runner's JUnit XML, plus Spanish anti-slop and exam writing, and a design skill that removes AI UI smells.",
       "category": "testing",
       "keywords": ["testing", "ci-cd", "test-reports", "writing"]
     }
