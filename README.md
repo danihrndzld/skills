@@ -2,7 +2,7 @@
 
 These are the agent skills I use for testing software and for writing. They work with Claude Code, Codex, Cursor and the other agents that read `SKILL.md` files.
 
-There are four testing skills, one for each level of testing and one for the pipeline that runs them. Each one tells the agent which tests are worth writing, how to write them so they fail only when behavior breaks, and how to prove that each test can fail. Each one can also turn the results into an HTML report, a PDF and an email summary, with the JUnit XML from your test runner attached, and you choose which of those files go to your CI artifacts and to an email. There are also two writing skills, one that removes AI writing patterns from Spanish text and one for writing exams, and one design skill that removes AI patterns from user interfaces.
+There are four testing skills, one for each level of testing and one for the pipeline that runs them. Each one tells the agent which tests are worth writing, how to write them so they fail only when behavior breaks, and how to prove that each test can fail. Each one can also turn the results into an HTML report, a PDF and an email summary, with the JUnit XML from your test runner attached, and you choose which of those files go to your CI artifacts and to an email. There are also three writing skills, one that removes AI writing patterns from Spanish text, one that makes dense AI English readable and one for writing exams, and one design skill that removes AI patterns from user interfaces.
 
 ## Installation
 
@@ -15,12 +15,12 @@ Pick one route per agent, because installing both gives you every skill twice.
 npx skills@latest add danihrndzld/skills
 ```
 
-The installer shows a list of the seven skills, and you pick the ones you want with the space bar. Add `--global` to install them for every project, or `--skill art-of-unit-testing` to skip the list and install one skill. To update, run `npx skills@latest update`.
+The installer shows a list of the eight skills, and you pick the ones you want with the space bar. Add `--global` to install them for every project, or `--skill art-of-unit-testing` to skip the list and install one skill. To update, run `npx skills@latest update`.
 
 </details>
 
 <details>
-<summary><strong>Claude Code, as a plugin</strong> (installs all seven and updates itself)</summary>
+<summary><strong>Claude Code, as a plugin</strong> (installs all eight and updates itself)</summary>
 
 ```bash
 claude plugin marketplace add danihrndzld/skills
@@ -70,6 +70,7 @@ The `anti-slop-es` skill measures how often AI writing patterns appear in a Span
 
 - [anti-slop-es](./skills/writing/anti-slop-es/SKILL.md): finds and removes AI writing patterns in Spanish text, code and slides, using density limits instead of lists of banned words. Its content is in Spanish.
 - [exam-writing](./skills/writing/exam-writing/SKILL.md): writes, reviews and versions exams and quizzes, and reads item analysis after the exam.
+- [unslop-text](./skills/writing/unslop-text/SKILL.md): rewrites dense, AI-sounding English for human readers: keeps "that" and other signpost words, moves subjects next to their verbs, unpacks noun stacks and coined verbs, and replaces rare word pairs, based on Clark, Martin and Mahowald (2026).
 
 ### Design
 

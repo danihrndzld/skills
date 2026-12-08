@@ -19,7 +19,7 @@ for f in skills/*/*/SKILL.md; do
 done
 
 echo "== no em or en dashes in English prose"
-if grep -rn --include='*.md' $'—\|–' README.md CLAUDE.md shared skills/testing skills/design skills/*/README.md; then
+if grep -rn --include='*.md' $'—\|–' README.md CLAUDE.md shared skills/testing skills/design skills/writing/unslop-text skills/*/README.md; then
   echo "dashes found" >&2; fail=1
 fi
 
