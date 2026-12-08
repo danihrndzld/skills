@@ -73,7 +73,7 @@ The `anti-slop-es` skill measures how often AI writing patterns appear in a Span
 
 ### Design
 
-- [motivated-ui](./skills/design/motivated-ui/SKILL.md): audits a screen for AI UI smells, like monospace eyebrows, leaked context in copy, fake telemetry badges, purple gradients, nested cards, emoji and marketing copy, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion. Adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky under CC BY 4.0.
+- [unslop](./skills/design/unslop/SKILL.md): audits a screen for AI UI smells, like monospace eyebrows, leaked context in copy, fake telemetry badges, purple gradients, nested cards, emoji and marketing copy, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion. Adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky under CC BY 4.0.
 
 ## Reports
 
@@ -113,4 +113,4 @@ The testing skills are based on the sources below. References [1] and [2] shaped
 
 ## License
 
-MIT, except `skills/design/motivated-ui`, which adapts unslop and is licensed CC BY 4.0.
+MIT, except `skills/design/unslop`, which adapts unslop and is licensed CC BY 4.0.

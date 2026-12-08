@@ -1,5 +1,5 @@
 ---
-name: motivated-ui
+name: unslop
 description: Removes AI UI smells and rebuilds the screen so every element has a reason to exist. Audits for monospace eyebrows, context leakage in copy, pulsing badges and fake telemetry, purple and aurora gradients, fingernail and nested cards, emoji decoration, marketing copy and the cream-serif "tasteful AI" look, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Use when the user asks to unslop, deslop, polish, clean up or redesign a screen that looks AI-generated, when reviewing UI an agent produced, or when building a new screen that must not look generated. Works on React, Tailwind, HTML and CSS for apps, dashboards and landing pages.
 license: CC-BY-4.0
 metadata:
@@ -7,7 +7,7 @@ metadata:
   based-on: "unslop by Damir Sokolovsky (https://heydamir.design/unslop), CC BY 4.0"
 ---
 
-# Motivated UI
+# Unslop
 
 In film, a camera move with nothing to follow is a director showing off. In software, the same thing is a glow, a gradient border, a pulsing dot or a monospace eyebrow that tells the user nothing. Interface elements exist to orient the user, show state and lower the effort of the next action. Anything that does none of these is unmotivated and gets cut.
 
