@@ -76,6 +76,10 @@ The `anti-slop-es` skill measures how often AI writing patterns appear in a Span
 
 - [unslop](./skills/design/unslop/SKILL.md): audits a screen for AI UI smells, like monospace eyebrows, leaked context in copy, fake telemetry badges, purple gradients, nested cards, emoji and marketing copy, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion. Adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky under CC BY 4.0.
 
+### Coding
+
+- [ub-mode](./skills/coding/ub-mode/SKILL.md): makes every code change follow three steps: first make it work, then make it right, then follow practice, with short rules for TDD, boundaries, types, root causes and small commits.
+
 ## Reports
 
 Each testing skill has a copy of `scripts/build_report.py`, which needs only Python 3.10 or later. Google Chrome, Chromium, Edge or Brave is needed for the PDF. The agent writes `report.json` and runs the script from the skill's own folder by its absolute path, because the skill may be installed in the project's `.claude/skills`, globally in `~/.claude/skills` or `~/.agents/skills`, or inside a plugin. You choose the output files with `--formats`.

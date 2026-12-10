@@ -1,7 +1,7 @@
 {
   "name": "danihrndzld-skills",
-  "version": "1.2.0",
-  "description": "Unit, integration, e2e and CI/CD testing skills that produce HTML, PDF and email summary reports and attach the test runner's JUnit XML, plus Spanish anti-slop, readable English and exam writing, and a design skill that removes AI UI smells.",
+  "version": "1.3.0",
+  "description": "Unit, integration, e2e and CI/CD testing skills that produce HTML, PDF and email summary reports and attach the test runner's JUnit XML, plus Spanish anti-slop, readable English and exam writing, and a design skill that removes AI UI smells, and a coding skill that applies a short set of engineering principles to every change.",
   "author": {
     "name": "Daniel Hernández",
     "url": "https://github.com/danihrndzld"
@@ -17,7 +17,8 @@
     "test-reports",
     "anti-slop",
     "exams",
-    "ui-design"
+    "ui-design",
+    "coding-principles"
   ],
   "skills": [
     "./skills/testing/art-of-unit-testing",
@@ -27,6 +28,7 @@
     "./skills/writing/anti-slop-es",
     "./skills/writing/exam-writing",
     "./skills/writing/unslop-text",
-    "./skills/design/unslop"
+    "./skills/design/unslop",
+    "./skills/coding/ub-mode"
   ]
 }
