@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Removes AI UI smells and rebuilds the screen so every element has a reason to exist. Audits for monospace eyebrows, context leakage in copy, pulsing badges and fake telemetry, purple and aurora gradients, fingernail and nested cards, emoji decoration, marketing copy and the cream-serif "tasteful AI" look, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Use when the user asks to unslop, deslop, polish, clean up or redesign a screen that looks AI-generated, when reviewing UI an agent produced, or when building a new screen that must not look generated. Works on React, Tailwind, HTML and CSS for apps, dashboards and landing pages.
+description: Removes AI UI smells and rebuilds the screen so every element has a reason to exist. Audits for monospace eyebrows, context leakage in copy, pulsing badges and fake telemetry, purple and aurora gradients, fingernail and nested cards, colored left borders, stacked modals, emoji decoration, marketing copy and the cream-serif "tasteful AI" look, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order. Use when the user asks to unslop, deslop, polish, clean up or redesign a screen that looks AI-generated, when reviewing UI an agent produced, or when building a new screen that must not look generated. Works on React, Tailwind, HTML and CSS for apps, dashboards and landing pages.
 license: CC-BY-4.0
 metadata:
   author: Daniel Hernández
@@ -13,7 +13,7 @@ In film, a camera move with nothing to follow is a director showing off. In soft
 
 > If a design choice only exists to announce that the creator knew how to make it, delete it.
 
-The process and craft rules here are adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in any copy or adaptation.
+The process and craft rules here are adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in any copy or adaptation. The rules on left borders, extra text, modals, second cuts, layout shift, clickable rows, real apps and loading states follow "How to unslop your UI, part 1" by @gkurttech.
 
 ## The one question
 
@@ -42,10 +42,12 @@ When you build a new screen yourself, these are the four habits to watch in your
    - **Heavy**, smells across color, type, icons and copy: run all nine passes.
    - **Light**, a mostly designed screen with a few smells: fix only what the audit found, keep the palette, type, layout and visual, and put bigger ideas in the report as suggestions.
    - **None**: say so and suggest at most three small refinements with exact values. Never change a good screen just to make it different.
-4. **Set the direction and stop.** Write the five lines below. Show the audit and the direction and wait for an answer before editing. Use a question tool if you have one. Skip the wait only when the user already said to just do it.
-5. **Fix in nine passes, in order**, each across the whole screen before the next. When almost every line changes, plan the passes and write the new screen in one go, as long as every pass is applied.
-6. **Check.** Run the checklist at the end, render again and compare with the audit list. Anything still on it gets fixed. Render at most three times per run.
-7. **Report** the direction, a few lines per pass about what changed, every string you removed for leakage or hype, and every claim you need the user to confirm.
+4. **Study real apps.** Do this when the run is heavy or the audit found a layout problem. Find the same kind of screen, like a checkout, an inbox or a booking list, in three shipping products. Use a browser or web search when you have one, otherwise work from memory and say so. Write one line on what all three do the same way, like "the total sits directly above the pay button", and use it in the layout pass. Take the structure, never the look.
+5. **Set the direction and stop.** Write the five lines below. Show the audit, the direction and any control or data you want to cut, and wait for an answer before editing. Use a question tool if you have one. Skip the wait only when the user already said to just do it.
+6. **Fix in nine passes, in order**, each across the whole screen before the next. When almost every line changes, plan the passes and write the new screen in one go, as long as every pass is applied.
+7. **Critique it, then delete more.** Look at the fixed screen as if someone else made it, name the one job people open it for, and go through what is left. Cut greetings, intro lines, repeated text and leftover decoration without asking, then look once more and cut again. Filters, actions, summary figures and extra meta lines that do not help with that job go only if the user agreed to it, otherwise they become suggestions in the report. On a light run, everything the audit did not list is a suggestion.
+8. **Check.** Run the checklist at the end, render again and compare with the audit list. Anything still on it gets fixed. Render at most three times per run.
+9. **Report** the direction, what the critique cut, a few lines per pass about what changed, every string you removed for leakage or hype, and every claim you need the user to confirm.
 
 Exact values for every pass live in [references/tokens.md](references/tokens.md).
 
@@ -81,6 +83,7 @@ If the product has a real brand, keep it and build the direction around it. A vi
 - Accent with text on it reaches 4.5 to 1 contrast.
 - Semantic colors only carry meaning and are toned to the palette.
 - Remove hue gradients, gradient text, glows, colored shadows, color washes, blobs, glass and neon borders. Borders are hairlines at 6 to 10% of the text color.
+- No colored stripe on the left or start edge of rows, cards, callouts or quotes. If the color means nothing, delete it. If it means a state, say the state in words, with a badge only when it is an exception.
 - Depth on dark themes comes from surface steps and hairlines, on light themes from small neutral shadows.
 
 ## 3. Icons
@@ -98,11 +101,13 @@ If the product has a real brand, keep it and build the direction around it. A vi
 - Titles name the context, like `Projects` or `October 2026`. No greetings.
 - Labels are literal and short: `Search`, `Import`, `Add a known value`. A button that needs a sentence to explain it needs a better label instead.
 - No hint that repeats its button, and no disabled button labelled with an instruction.
+- Delete text that explains what the control already shows: the intro under a dialog title, the helper line under a clear label, the note under a button about what clicking does. Keep a helper line only when it prevents a mistake or states a cost, a limit or a required format.
+- Rows and sections are named after the thing they hold, not after a benefit: `Storage`, not `Room to breathe`. Buttons say the action: `Upload files`, not `Let's go!`
 - No hype words, no `AI-powered` on everything, no exclamation marks, no trailing periods on short strings.
 - A change says what it compares to: `+12% vs last month`.
 - Unverifiable claims are confirmed with the user and made specific, or removed.
 - Mock data looks real.
-- Badges only for exceptional states. A normal permanent state gets no badge.
+- Badges only for exceptional states. A normal permanent state gets no badge. In a list, `Delayed` gets one, while `On time` and `Delivered` stay in the row's plain text.
 
 ## 5. Type
 
@@ -118,6 +123,8 @@ If the product has a real brand, keep it and build the direction around it. A vi
 - Keep the sections and their order. Proportions and alignment inside a section may change.
 - Make the primary workspace large and secondary details compact. Asymmetry shows priority, identical tiles hide it.
 - One level of container. Separate the rest with space, hairline dividers and type. No cards inside cards, no tabs sticking out of card tops.
+- One modal at a time. A modal never opens another modal. Do the second task inside the first one, like a guest field with suggestions instead of an `Add guests` dialog, or give a long flow its own page. Replace a discard confirmation with undo or a saved draft.
+- Where the studied apps agree on a place for something, put it there, like the total directly above `Place order`. This is the one reason to move an element out of its section.
 - Apps keep real proportions: the shell fills the viewport, a sidebar of 240 to 280 and fluid content capped around 1440 to 1600.
 - A landing hero is a scene with the headline on its calm part, or an asymmetric split with the visual at least half the width. Stacked and centered is only for a short hero with no visual.
 - One primary action and at most one secondary action in a hero.
@@ -131,6 +138,9 @@ If the product has a real brand, keep it and build the direction around it. A vi
 - One main chart, clearly the largest, on a muted grid with one accent on the thing that matters. Other data is smaller and different in kind, like a ranked list or a short table.
 - Stat cards are a label, a figure and a change. No sparklines or icons added to fill them.
 - Hover, focus and pressed states exist and stay in the palette, with a visible focus ring.
+- When a row opens something, the whole row is the target. Replace a `View` link at the end with a quiet chevron and a hover surface across the full row. Keep one real link or button per row and stretch it over the row, so keyboard and screen readers still work. Other controls in the row sit above it and keep their own click.
+- Nothing moves after it is painted. Images, embeds, ads and late data get their space reserved with `width` and `height`, `aspect-ratio` or a minimum height, so a button never slides away under the pointer.
+- One loading state per view: a single skeleton with the shape of the real content, the same row height, avatar and line positions, held until the data arrives. No chain of different skeletons, and no empty message before loading has finished.
 - The logo is the product name plus a simple flat mark. No gradient tile, orb or sparkle.
 - The signature detail appears where it belongs and nowhere else.
 
@@ -153,7 +163,7 @@ If the product has a real brand, keep it and build the direction around it. A vi
 
 ## Do not
 
-- Do not rename the product or change what it does. Keep its features, content and section order.
+- Do not rename the product or change what it does. Keep its features, its data and its section order, apart from cuts the user agreed to and an element moved to where the studied apps agree.
 - Do not replace removed decoration with new decoration, and do not swap one trend for another, like glass, grain, neon, bento grids or cream and serif.
 - Do not invent features, claims or data.
 - Do not give every product the same look. The direction decides.
@@ -167,6 +177,12 @@ If the product has a real brand, keep it and build the direction around it. A vi
 - [ ] Badges only for exceptional states, and nothing pulses unless a process is running
 - [ ] No purple default, hue gradients, gradient text, glows, glass, color blobs or neon borders
 - [ ] One level of container, no fingernail tabs, varied widths that show priority
+- [ ] No colored left borders on rows, cards or callouts
+- [ ] No modal opens another modal
+- [ ] No text explains a control that is already clear, and rows and buttons are named literally
+- [ ] The finished screen was critiqued and cut a second time
+- [ ] Rows that open something are clickable across their full width and work from the keyboard
+- [ ] Nothing shifts while loading, and each view has one skeleton shaped like its content
 - [ ] No emoji in the interface; one icon set at one size and stroke
 - [ ] No hype words, greetings, exclamation marks, repeated hints, instruction labels on disabled buttons or unverified claims
 - [ ] Not the cream, serif, mono and terracotta look unless the product is editorial

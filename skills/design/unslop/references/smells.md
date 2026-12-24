@@ -31,7 +31,7 @@ Read every string as the user. If the person using this screen does not care abo
 - Fake live counters, tickers or dashboards on a landing page that show invented numbers → remove or show the real product with plausible data
 - `animate-pulse` or `animate-ping` on anything that is not an in-flight background process → static
 
-Badges are for exceptional states, like `Disconnected`, `Error` or `Syncing, 3 items left`. A normal and permanent state gets no badge. A badge moves only while a process is running.
+Badges are for exceptional states, like `Disconnected`, `Error` or `Syncing, 3 items left`. A normal and permanent state gets no badge. A status pill on every row of a list, like green `Delivered` and blue `On time` next to a red `Delayed`, hides the one that matters, so keep only `Delayed` and leave the rest in the row's text. A badge moves only while a process is running.
 
 ## 4. Purple and aurora monoculture
 
@@ -41,6 +41,7 @@ Badges are for exceptional states, like `Disconnected`, `Error` or `Syncing, 3 i
 - Gradient text in headings, numbers or the logo → solid text color
 - Colored glows and colored shadows, like `shadow-[0_0_20px_rgba(139,92,246,0.5)]` → remove, depth comes from surface steps and hairlines
 - Neon or bright colored borders → hairline at 6 to 10% of the text color
+- A colored stripe on the left edge of rows, cards, callouts or quotes, like `border-l-4 border-blue-500` or `border-s-4`, often a different color per row → remove it, and say a real state in words
 - Glassmorphism, `backdrop-blur` cards with a white inner highlight → plain raised surface with a hairline
 - Many near identical tints for text, like five lavenders → three text roles from one neutral ramp
 - Everything highlighted so nothing stands out → one accent used once or twice per screen
@@ -71,6 +72,9 @@ Badges are for exceptional states, like `Disconnected`, `Error` or `Syncing, 3 i
 - A login screen with several slogans → the product name, the form and one line at most
 - A hint next to a button that repeats the button, like `[Add a reference]` plus `Add a reference to something whose value you know` → a clearer label, like `[Add a known value]`, and no hint
 - A disabled button labelled with an instruction, like `[Select items to import]` → the real action, like `[Import]`, disabled, with the reason near the list if needed
+- Text that explains a clear control, like `Choose the account you would like to export from` under `Account`, or `Clicking this button will start your export` → remove, unless it prevents a mistake or states a cost, a limit or a format
+- Slogans as row or section names, like `Room to breathe`, `Sleep well tonight` or `Better together, not apart` → the thing itself, like `Storage`, `Backups` or `Shared folders`
+- Cheerful buttons, like `Let's go!` → the action, like `Upload files`
 - Exclamation marks and `!!` in interface text → plain statement
 - Changes without a reference, like `+12%!!` → `+12% vs last month`
 - Wordy placeholders, like `Search anything...` → `Search`
@@ -116,6 +120,15 @@ Match the design language to the medium and the problem. An inventory tracker sh
 - Sparklines, tallies or mini bars added to every stat card → the number, its label and its change
 - Logo as a gradient tile with a sparkle, a glossy orb or a gradient wordmark → the product name as text plus a simple flat mark
 - No hover, focus or pressed states → states inside the palette, with a visible focus ring
+- A row where only a small `View` link opens the item → the whole row opens it, with a chevron and a hover surface
+- Three summary figures above a list, a filter bar over a handful of rows and a third line of meta on each row → keep what the screen's main job needs, and ask before removing any of them
+
+## Modals and loading
+
+- A modal that opens a modal, like `New event`, then `Add guests`, then `Create group`, then `Discard this group?` → one modal with the task done inline, like a guest field with suggestions
+- An image or late block that pushes the content down when it arrives → its space reserved from the first paint
+- A skeleton that does not match the content, like four big tiles before a message list → the shape of the real rows
+- Several loading states in a row, like tiles, then `No messages yet`, then bars, then the messages → one skeleton until the data arrives, and the empty message only once loading has finished with no results
 
 ## Landing pages and heroes
 
@@ -158,9 +171,10 @@ These are not smells, but they are what a cleaned screen falls back to when nobo
 
 - Pure grey page, Inter, white text and the old brand color on one button, on a product whose world is warm or bright → a ramp tinted toward the world and an accent from it
 - A headline that would fit another product if you swapped the name → say what this product does
+- A key element in an unusual place, like the total at the top of a checkout and the pay button at the bottom → where three real apps put it
 - A hero visual that is an empty box or a generic picture → a product preview in code or an image from the world
 - Every product getting the same layout, type and palette → let the direction choose
 
 ---
 
-Groups 1 to 8 come from "LLM UI smells and how to avoid them". The craft groups after them are adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
+Groups 1 to 8 come from "LLM UI smells and how to avoid them". The craft groups after them are adapted from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations. The entries on left borders, extra text, slogans, rows, modals, loading and misplaced key elements follow "How to unslop your UI, part 1" by @gkurttech.
