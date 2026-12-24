@@ -10,3 +10,4 @@ This repo holds agent skills under `skills/<bucket>/<name>/SKILL.md`. Users inst
 - Run `scripts/check.sh` before every commit.
 - Use `scripts/link-skills.sh` to point `~/.claude/skills` and `~/.agents/skills` at this repo during development.
 - Bump the version in `.claude-plugin/plugin.json` when a skill changes in a way users should pick up.
+- Commit as often as possible: one commit per logical step (each fix, feature piece, refactor or config change), right after it builds or passes its check. Never batch the session into one commit at the end.
