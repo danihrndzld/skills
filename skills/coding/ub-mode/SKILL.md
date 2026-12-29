@@ -105,22 +105,35 @@ Every time you are asked to make a change follow:
 * The test calls the code the way its user does and checks the result that user would see.
 * If the test would still pass when every function returned nothing, throw it out.
 
+## The three tools
+
+* crapper, dryer and mutator read Clojure, Java, Go, TypeScript, JavaScript, Rust, Python and Swift.
+* If one is missing, or its `--help` does not name your language, run `scripts/install-tools.sh` from this skill folder. It needs `uv`.
+* They write to `.metrics/` and `target/`. Keep both out of git.
+
 ## Crapper
 
-* Use the crapper tool
+* Use the crapper tool: `crapper --threshold 10 <folder>`
 * Reduce each function under  CRAP 10 by splitting it, by testing it, or both.
 * Consider whether case statements are worth reducing.
 
 ## Dryer
 
-* Use the dryer tool to eliminate duplication that rank 0.8 or above.
+* Use the dryer tool to eliminate duplication that rank 0.8 or above: `dryer --threshold 0.8 <folder>`
 
 ## Mutator
 
-* Use the mutator tool
+* Use the mutator tool, one file at a time: `mutator <file>`. Use `--scan` first to count the sites.
+* It works on copies in `target/`, one per core. A Swift mutant is a whole build, so add `--max-workers 3`.
 * Cover the uncovered.
 * Kill the survivors.
 * Delete dead code.
+
+## Swift
+
+* Set `DEVELOPER_DIR` when more than one Xcode is installed. All three tools run `swift test` or `xcodebuild`.
+* `swift test` does not run the app. When a UI check covers the app, export its coverage as llvm-cov JSON to `target/coverage/swift/` and pass `--use-existing-coverage`.
+* A file that CI builds with an older Xcode can fail there with "unable to type-check this expression". Split long expressions.
 
 ## Refactoring
 
@@ -149,4 +162,4 @@ Every time you are asked to make a change follow:
 
 * Commit often, in small ordered commits.
 * Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
+* Push when the user has allowed it.
